@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStock | Inventario</title>
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ==============================================
+         ENCABEZADO PRINCIPAL
+         ============================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>TechStock</span>
+        </div>
+
+        <div class="header-info">
+            <span>Gestión de Inventario Tecnológico</span>
+        </div>
+
+    </header>
+
+
+    <!-- ==============================================
+         CONTENEDOR PRINCIPAL
+         ============================================== -->
+
+    <div class="container">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+            <h3>MENÚ PRINCIPAL</h3>
+
+            <nav>
+                <a th:href="@{/productos}" class="active">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Productos
+                </a>
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTENIDO CENTRAL -->
+
+        <main class="main-content">
+
+            <!-- TITULO DE LA PAGINA -->
+
+            <div class="page-title">
+
+                <div>
+                    <h1>Inventario de Productos</h1>
+                    <p>Consulta y Administra tus Productos Tecnológicos.</p>
+                </div>
+
+            </div>
+
+
+            <!-- TARJETAS DE ESTADISTICAS -->
+
+            <section class="dashboard-cards">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Productos</p>
+                        <h2 th:text="${totalProductos}">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+
+                    <div>
+                        <p>Estado del Sistema</p>
+                        <h2>Activo</h2>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- MENSAJES DE OPERACIONES -->
+
+            <div class="alert success"
+                 th:if="${mensaje}"
+                 th:text="${mensaje}">
+            </div>
+
+            <div class="alert error"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+
+            <!-- TABLA DE PRODUCTOS -->
+
+            <section class="table-container">
+
+                <div class="table-header">
+					
+					<a th:href="@{/productos/nuevo}" class="btn btn-primary">
+					    <i class="fa-solid fa-plus"></i>
+					    Nuevo Producto
+					</a>
+					
+					<form th:action="@{/productos}" method="get" class="search-form">
+
+					    <div class="search-input-container">
+
+					        <i class="fa-solid fa-magnifying-glass"></i>
+
+					        <input type="text"
+					               name="buscar"
+					               th:value="${buscar}"
+					               placeholder="Buscar por producto, categoría, marca o modelo..."
+					               aria-label="Buscar productos">
+
+					        <button type="submit" class="btn btn-primary">
+					            Buscar
+					        </button>
+
+					        <a th:href="@{/productos}" class="btn btn-secondary">
+					            Limpiar
+					        </a>
+
+					    </div>
+
+					</form>
+
+
+                </div>
+
+
+                <!-- TABLA -->
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="producto : ${productos}">
+
+                                <td th:text="${producto.id}"></td>
+
+                                <td th:text="${producto.producto}"></td>
+
+                                <td th:text="${producto.categoria}"></td>
+
+                                <td th:text="${producto.marca}"></td>
+
+                                <td th:text="${producto.modelo}"></td>
+
+                                <td>
+                                    <span th:text="${#numbers.formatDecimal(producto.precio, 1, 2)} + ' €'">
+                                    </span>
+                                </td>
+
+                                <td th:text="${producto.stock}"></td>
+
+                                <td class="actions">
+
+                                    <!-- BOTON EDITAR -->
+
+                                    <a th:href="@{/productos/editar/{id}(id=${producto.id})}"
+                                       class="btn-icon edit"
+                                       title="Editar Producto">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                    </a>
+
+
+                                    <!-- BOTON ELIMINAR -->
+
+                                    <form th:action="@{/productos/eliminar/{id}(id=${producto.id})}"
+                                          method="post"
+                                          onsubmit="return confirm('¿Deseas eliminar este producto?');">
+
+                                        <button type="submit"
+                                                class="btn-icon delete"
+                                                title="Eliminar Producto">
+
+                                            <i class="fa-solid fa-trash"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- MENSAJE CUANDO NO HAY PRODUCTOS -->
+
+                            <tr th:if="${#lists.isEmpty(productos)}">
+
+                                <td colspan="8" class="empty-message">
+                                    NO hay Productos Registrados.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+					
+					
+					<!-- CONTROLES DE PAGINACIÓN -->
+					<div class="pagination-container">
+
+					    <!-- Información de los resultados -->
+					    <div class="pagination-info">
+
+					        <span>
+					            Mostrando
+					            <strong th:text="${productos.size()}">0</strong>
+					            Productos de
+					            <strong th:text="${totalResultados}">0</strong>
+					            Resultados
+					        </span>
+
+					    </div>
+
+					    <!-- Botones de navegación -->
+					    <div class="pagination-controls">
+
+					        <!-- Página anterior -->
+					        <a th:if="${hayPaginaAnterior}"
+					           th:href="@{/productos(pagina=${paginaActual - 1}, buscar=${buscar})}"
+					           class="pagination-btn">
+
+					            <i class="fa-solid fa-chevron-left"></i>
+					            Anterior
+
+					        </a>
+
+					        <!-- Número de página -->
+					        <span class="pagination-current">
+
+					            Página
+					            <strong th:text="${paginaActual + 1}">1</strong>
+					            de
+					            <strong th:text="${totalPaginas}">1</strong>
+
+					        </span>
+
+					        <!-- Página siguiente -->
+					        <a th:if="${hayPaginaSiguiente}"
+					           th:href="@{/productos(pagina=${paginaActual + 1}, buscar=${buscar})}"
+					           class="pagination-btn">
+
+					            Siguiente
+					            <i class="fa-solid fa-chevron-right"></i>
+
+					        </a>
+
+					    </div>
+
+					</div>
+					
+					<!-- FIN CONTROLES DE PAGINACIÓN -->
+
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

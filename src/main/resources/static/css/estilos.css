@@ -1,0 +1,628 @@
+
+/* =========================================================
+   TECHSTOCK - HOJA DE ESTILOS PRINCIPAL
+   Tecnologías: CSS3
+   Diseño: Dashboard de gestión de productos
+   ========================================================= */
+
+
+/* =========================================================
+   1. CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+/*
+   El selector universal (*) aplica estas reglas a todos
+   los elementos de la página.
+
+   box-sizing: border-box facilita el cálculo de tamaños:
+   el padding y el borde quedan incluidos en el ancho.
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*
+   Estilos generales del documento.
+*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #333333;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   2. CABECERA SUPERIOR
+   ========================================================= */
+
+.header {
+    width: 100%;
+    min-height: 70px;
+    background-color: #172b4d;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+}
+
+/* Nombre y logotipo de TechStock */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Información situada a la derecha de la cabecera */
+.header-info {
+    font-size: 13px;
+    color: #dce3ed;
+}
+
+
+/* =========================================================
+   3. ESTRUCTURA PRINCIPAL
+   ========================================================= */
+
+/*
+   El contenedor organiza el menú lateral y el contenido.
+   Flexbox permite colocarlos uno al lado del otro.
+*/
+.container {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+
+/* =========================================================
+   4. MENÚ LATERAL
+   ========================================================= */
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background-color: #20385f;
+    padding: 25px 15px;
+}
+
+/* Enlaces del menú lateral */
+.sidebar a {
+    display: block;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+
+    color: #dce3ed;
+    text-decoration: none;
+    border-radius: 6px;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Efecto cuando el usuario pasa el ratón */
+.sidebar a:hover {
+    background-color: #31517f;
+    color: #ffffff;
+}
+
+/* Opción actualmente seleccionada */
+.sidebar a.active {
+    background-color: #3478f6;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   5. ZONA PRINCIPAL DE CONTENIDO
+   ========================================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* Títulos de las páginas */
+.page-title {
+    font-size: 25px;
+    font-weight: bold;
+    color: #172b4d;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   6. TARJETAS DEL DASHBOARD
+   ========================================================= */
+
+/*
+   Las tarjetas se distribuyen en columnas flexibles.
+   Si no hay espacio, pasan a la siguiente línea.
+*/
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Diseño individual de cada tarjeta */
+.stat-card {
+    flex: 1;
+    min-width: 190px;
+
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Icono de las tarjetas */
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+}
+
+/* Variantes de color para los iconos */
+.stat-icon.blue {
+    background-color: #e6efff;
+    color: #3478f6;
+}
+
+.stat-icon.green {
+    background-color: #e3f7ed;
+    color: #20a464;
+}
+
+
+/* =========================================================
+   7. MENSAJES DE INFORMACIÓN
+   ========================================================= */
+
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Mensaje de operación correcta */
+.alert.success {
+    background-color: #e3f7ed;
+    color: #167747;
+    border: 1px solid #b9e8ce;
+}
+
+/* Mensaje de error */
+.alert.error {
+    background-color: #fde8e8;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+
+/* =========================================================
+   8. CONTENEDOR DE LA TABLA
+   ========================================================= */
+
+.table-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 22px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Cabecera de la zona de tabla */
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Permite desplazamiento horizontal si la tabla es ancha */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabla de productos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+/* Encabezados */
+th {
+    background-color: #f0f3f8;
+    color: #40516b;
+    text-align: left;
+    font-weight: bold;
+    padding: 14px 12px;
+}
+
+/* Celdas */
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+/* Efecto al pasar por una fila */
+tbody tr:hover {
+    background-color: #f8faff;
+}
+
+
+/* =========================================================
+   9. BOTONES
+   ========================================================= */
+
+/* Estilo común para todos los botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Botón principal: añadir o guardar */
+.btn-primary {
+    background-color: #3478f6;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #245fca;
+}
+
+/* Botón secundario: volver o cancelar */
+.btn-secondary {
+    background-color: #e9edf3;
+    color: #40516b;
+}
+
+.btn-secondary:hover {
+    background-color: #d9e0e9;
+}
+
+
+/* =========================================================
+   10. BOTONES DE ACCIONES DE LA TABLA
+   ========================================================= */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Botones pequeños con iconos */
+.btn-icon {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Acción de editar */
+.btn-icon.edit {
+    background-color: #e6efff;
+    color: #3478f6;
+}
+
+.btn-icon.edit:hover {
+    background-color: #cddfff;
+}
+
+/* Acción de eliminar */
+.btn-icon.delete {
+    background-color: #fde8e8;
+    color: #d92d20;
+}
+
+.btn-icon.delete:hover {
+    background-color: #f8cccc;
+}
+
+
+/* =========================================================
+   11. MENSAJE CUANDO NO HAY PRODUCTOS
+   ========================================================= */
+
+.empty-message {
+    padding: 30px;
+    text-align: center;
+    color: #7a8699;
+}
+
+
+/* =========================================================
+   12. FORMULARIO DE PRODUCTOS
+   ========================================================= */
+
+.form-container {
+    max-width: 850px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/*
+   Grid crea dos columnas para los campos del formulario.
+*/
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* Cada grupo contiene una etiqueta y un campo */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Etiquetas */
+.form-group label {
+    color: #40516b;
+    font-weight: bold;
+}
+
+/* Campos de texto y numéricos */
+.form-group input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Resaltado del campo seleccionado */
+.form-group input:focus {
+    border-color: #3478f6;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.12);
+}
+
+/* Zona inferior de botones del formulario */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   13. DISEÑO ADAPTABLE A MÓVILES Y TABLETS
+   ========================================================= */
+
+/*
+   Cuando la pantalla tiene un ancho de 768 píxeles
+   o menos, reorganizamos algunos elementos.
+*/
+@media (max-width: 768px) {
+
+    .header {
+        padding: 0 18px;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 3px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-container {
+        padding: 15px;
+    }
+}
+
+
+/* =========================================================
+   BUSCADOR DE PRODUCTOS
+   ========================================================= */
+
+/* Contenedor principal del formulario de búsqueda */
+.search-form {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* Agrupa el icono, el campo de texto y los botones */
+.search-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Campo de texto del buscador */
+.search-input-container input {
+    width: 280px;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Efecto visual cuando seleccionamos el campo */
+.search-input-container input:focus {
+    border-color: #3498db;
+}
+
+/* Icono de búsqueda */
+.search-input-container i {
+    color: #7f8c8d;
+    font-size: 16px;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px) {
+
+    .search-form {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .search-input-container {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .search-input-container input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* =========================================================
+   PAGINACIÓN DEL LISTADO DE PRODUCTOS
+   ========================================================= */
+
+/* Contenedor general de la paginación */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-top: 1px solid #e5e7eb;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Información sobre los productos mostrados */
+.pagination-info {
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+/* Resaltamos los números de resultados */
+.pagination-info strong {
+    color: #2c3e50;
+}
+
+/* Contenedor de los controles */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botones anterior y siguiente */
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    background-color: #ffffff;
+    color: #3498db;
+    border: 1px solid #3498db;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el ratón */
+.pagination-btn:hover {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+/* Indicador de página actual */
+.pagination-current {
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+/* Número de página resaltado */
+.pagination-current strong {
+    color: #2c3e50;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 768px) {
+
+    .pagination-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pagination-controls {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   FIN DE LA HOJA DE ESTILOS DE TECHSTOCK
+   ========================================================= */
